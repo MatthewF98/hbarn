@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange × HB Accident Repair Network — Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bc-dark:#1a1f36;--bc-blue:#0066FF;--bc-blue-light:#3d8bfd;--bc-cyan:#00C2CB;--bc-green:#00C853;--bc-orange:#FF6D00;--bc-red:#FF3D57;--bc-white:#fff;--bc-gray-50:#f7f8fc;--bc-gray-100:#eef0f6;--bc-gray-200:#d8dce8;--bc-gray-400:#9298b0;--bc-gray-600:#5c6180;--bc-gray-800:#2d3250;--bc-radius:16px;--bc-shadow:0 4px 24px rgba(0,0,0,.06);--bc-shadow-lg:0 12px 48px rgba(0,0,0,.1)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bc-gray-50);color:var(--bc-gray-800);line-height:1.65;-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bc-gray-100);transition:box-shadow .3s}.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.06)}.nav-inner{max-width:1140px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}.nav-logo img{height:32px}.nav-links{display:flex;gap:24px}.nav-links a{font-size:13px;font-weight:600;color:var(--bc-gray-600);text-decoration:none;transition:color .2s}.nav-links a:hover{color:var(--bc-blue)}
+.hero{position:relative;min-height:520px;background:linear-gradient(135deg,var(--bc-dark) 0%,#0d1b3e 40%,#0a2e5c 100%);display:flex;align-items:center;justify-content:center;padding:140px 32px 80px;overflow:hidden}.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(0,194,203,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,102,255,.12) 0%,transparent 50%)}.hero-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:60px 60px}.hero-content{position:relative;z-index:2;max-width:820px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,194,203,.12);border:1px solid rgba(0,194,203,.25);border-radius:50px;padding:6px 18px;font-size:12px;font-weight:600;color:var(--bc-cyan);letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;animation:fadeInDown .6s ease-out}.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--bc-cyan);animation:pulse-dot 2s infinite}@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(36px,5vw,56px);font-weight:400;color:var(--bc-white);line-height:1.15;margin-bottom:20px;animation:fadeInUp .7s ease-out .1s both}.hero h1 span{background:linear-gradient(135deg,var(--bc-cyan),var(--bc-blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero p{font-size:17px;color:rgba(255,255,255,.6);max-width:640px;margin:0 auto 36px;animation:fadeInUp .7s ease-out .25s both}
+.hero-stat-row{display:flex;justify-content:center;gap:48px;animation:fadeInUp .7s ease-out .4s both;flex-wrap:wrap}.hero-stat{text-align:center}.hero-stat .num{font-size:32px;font-weight:800;color:var(--bc-white)}.hero-stat .num em{font-style:normal;background:linear-gradient(135deg,var(--bc-cyan),var(--bc-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero-stat .lbl{font-size:12px;font-weight:500;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeInDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.section{max-width:1140px;margin:0 auto;padding:56px 32px}.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:12px}.section-tag::before{content:'';width:20px;height:2px;background:linear-gradient(90deg,var(--bc-blue),var(--bc-cyan));border-radius:2px}.section h2{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:400;color:var(--bc-dark);line-height:1.2;margin-bottom:16px}.section .subtitle{font-size:16px;color:var(--bc-gray-600);max-width:700px;margin-bottom:48px}
+.exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}.exec-card{background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform .3s,box-shadow .3s}.exec-card:hover{transform:translateY(-4px);box-shadow:var(--bc-shadow-lg)}.exec-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}.exec-icon.blue{background:rgba(0,102,255,.08)}.exec-icon.cyan{background:rgba(0,194,203,.08)}.exec-icon.green{background:rgba(0,200,83,.08)}.exec-icon.orange{background:rgba(255,109,0,.08)}.exec-card h3{font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:10px}.exec-card p{font-size:14px;color:var(--bc-gray-600)}
+.heard-row{background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.impact-banner{background:linear-gradient(135deg,var(--bc-dark) 0%,#0d1b3e 100%);border-radius:var(--bc-radius);padding:56px 48px;color:var(--bc-white);position:relative;overflow:hidden}.impact-banner::before{content:'';position:absolute;top:-50%;right:-20%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,203,.1) 0%,transparent 70%)}.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;position:relative;z-index:2}.impact-item h4{font-size:13px;font-weight:600;color:var(--bc-cyan);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}.impact-item p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.7}.impact-item .big-num{font-size:44px;font-weight:800;background:linear-gradient(135deg,var(--bc-cyan),var(--bc-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:8px}
+.contact-section{background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:48px;display:flex;align-items:center;gap:40px;color:#fff}.contact-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;flex-shrink:0}.contact-info h3{font-size:22px;font-weight:700;margin-bottom:4px}.contact-role{font-size:14px;color:var(--bc-cyan);font-weight:600;margin-bottom:12px}.contact-details{display:flex;gap:24px;flex-wrap:wrap}.contact-details a{color:rgba(255,255,255,.8);text-decoration:none}.contact-details a:hover{color:var(--bc-cyan)}.contact-details span{font-size:13px;color:rgba(255,255,255,.6)}
+.footer{text-align:center;padding:40px 32px;font-size:12px;color:var(--bc-gray-400)}
+@media(max-width:768px){.nav-links{display:none}.hero{padding:120px 24px 60px}.hero-stat-row{gap:24px}.section{padding:40px 20px}.impact-banner{padding:36px 24px}.heard-row{grid-template-columns:1fr}.contact-section{flex-direction:column;text-align:center;padding:36px 24px}.contact-details{justify-content:center}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .7s ease-out}.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><div class="nav-logo"><img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange"/></div><div class="nav-links"><a href="#summary">Summary</a><a href="#heard">What We Heard</a><a href="#how">How It Works</a><a href="#impact">Impact</a><a href="#pricing">Pricing</a><a href="#contact">Next Steps</a></div></div></nav>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Tailored Proposal for HB Accident Repair Network</div>
+    <h1>Transforming <span>HB Accident Repair Network</span> with BigChange</h1>
+    <p>One platform to connect your VTS operation end to end — replacing Monday.com, manual invoicing and disconnected Sage with a single system where Stuart builds the job cost on site, you review centrally, and Sage 50 syncs automatically.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="num"><em>3</em></div><div class="lbl">Systems replaced by 1</div></div>
+      <div class="hero-stat"><div class="num"><em>Live</em></div><div class="lbl">Job status — back office view</div></div>
+      <div class="hero-stat"><div class="num"><em>Auto</em></div><div class="lbl">Sage 50 sync on invoice</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- VIRTUE REFERRAL CALLOUT -->
+<div style="background:linear-gradient(135deg,rgba(0,102,255,.05),rgba(0,194,203,.05));border-top:1px solid rgba(0,102,255,.1);border-bottom:1px solid rgba(0,102,255,.1);padding:20px 32px;">
+  <div style="max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+    <div style="font-size:20px;">🤝</div>
+    <p style="font-size:14px;color:var(--bc-gray-800);line-height:1.5;"><strong>Referred by Darren at Virtue</strong> — a BigChange customer who came to HB ARN having used BigChange to run a mobile repair operation. Darren's already done the assessment. You're starting from a trusted position.</p>
+  </div>
+</div>
+
+<!-- EXEC SUMMARY -->
+<section class="section" id="summary">
+  <div class="reveal">
+    <div class="section-tag">Executive Summary</div>
+    <h2>The case for BigChange at VTS</h2>
+    <p class="subtitle">Phil — you described it perfectly: three separate transactions with no link between them. Monday.com takes the booking. You manually bridge the job detail and pricing. Sage handles the invoice. BigChange collapses all three into one — booking site, menu-priced job sheet, back office check, Sage sync. One flow, no gaps.</p>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-card reveal">
+      <div class="exec-icon blue">📋</div>
+      <h3>Menu Pricing on the Tablet — by Insurer</h3>
+      <p>Stuart selects the insurer from the job, and the right rate card pulls through automatically. Direct Line rates. Aviva rates. Whatever you set up. He ticks what he's done, builds the cost as he goes, and submits it for central review before any invoice goes out. No more Phil bridging the gap manually.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div class="exec-icon cyan">🌐</div>
+      <h3>Branded Booking Portal — Replaces Monday.com</h3>
+      <p>Each site gets a login to a branded booking portal — HB ARN logo, mandatory fields you define, vehicle reg, make and model, insurer, job reference, service required. Request drops into BigChange automatically. No Monday board, no notifications to chase.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div class="exec-icon green">💷</div>
+      <h3>Sage 50 — Fully Integrated, Both Ways</h3>
+      <p>Platinum partnership with Sage 50. Invoice raised in BigChange, syncs to Sage automatically. Payment marked in Sage, feeds back into BigChange. No double-keying between systems. The bit that takes Phil time every day — gone.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div class="exec-icon orange">📊</div>
+      <h3>Site-Level Reporting — Not Just Parent Account</h3>
+      <p>Your current Sage setup only shows revenue at parent account level. BigChange tracks every job at site level — Widnes, Ellesmere Port, Liverpool, Blackpool all reportable individually. You can finally see where the revenue opportunity actually sits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE HEARD -->
+<section class="section" id="heard">
+  <div class="reveal">
+    <div class="section-tag">What We Heard</div>
+    <h2>Your pains — and how BigChange handles each</h2>
+    <p class="subtitle">Straight from both conversations — the demo and the booking portal session today.</p>
+  </div>
+  <div style="display:grid;gap:20px;">
+
+    <div class="heard-row reveal">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"You've got three platforms at play. The initial booking, the bit in the middle which is the workflow and administration, and then finally the billing which sits completely separately. There's no link through apart from we make sure we use the same reference number."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">One reference, one system. Booking comes in via the portal — job auto-created in BigChange with all the site's request detail attached. Stuart completes the job on the app. Financials built against that same job. Invoice raised, sent, synced to Sage. Start to finish, everything connected.</p></div>
+    </div>
+
+    <div class="heard-row reveal">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"The perfect world — our technician goes on site on his mobile device, he's got a menu, some menu price options. And that builds out the transaction. We'd want a bit of central oversight to make sure we're not sending anything out that's got any gaps."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Predefined invoicing items grouped by customer — Direct Line gets Direct Line rates, Aviva gets Aviva rates. Stuart selects the insurer, ticks what he's done, and the costs build automatically. Job submitted to back office for review before any invoice leaves the building. Exactly the workflow you described.</p></div>
+    </div>
+
+    <div class="heard-row reveal">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"My predecessor had only set Sage up with a parent company with sub addresses. It will report at account level, but not specific address breakdowns. It's really difficult for me to isolate the areas where we've got revenue opportunity."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Parent and child contact structure — HB ARN group sits at the top, each individual site (Widnes, Ellesmere Port, Liverpool, Blackpool) sits underneath. Financial reporting filterable by either. You see revenue at group level or drill straight down to a specific branch. The visibility you've been missing since day one.</p></div>
+    </div>
+
+    <div class="heard-row reveal">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"I use the completed list at the moment to know what to invoice. In the comment section on the Monday form, they would then complete what they've done on the job. So effectively, I'm doing the pricing and the billing bit of the transaction at the end."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Stuart builds the pricing as he goes — not you after the fact. When the job is marked complete, the financial document is already populated with what he's selected. Your role becomes a quality check before send, not reconstructing the whole transaction from scratch every time.</p></div>
+    </div>
+
+    <div class="heard-row reveal">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"If we do a wiring repair, they would provide the image — the site has got the evidence that it's been done to an adequate standard before the vehicle's been built back up. The insurance companies will all have slightly different requirements based on which certificates they need."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Job type drives the worksheet. A wiring repair job pulls through a mandatory photo requirement — Stuart can't close it without uploading the evidence. A standard ADAS calibration just gets the certificate attached centrally. Every insurer's documentation requirements met, automatically, with a full audit trail.</p></div>
+    </div>
+
+    <div class="heard-row reveal">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"Booking portal — just to get a window into that really would be really good. They log in, they can see all the jobs that have been done, the status, the technician attending. And when they create a new booking, mandatory fields pull through."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Branded booking portal with HB ARN logo — each site gets their own login. They see their jobs, statuses and technician. They raise a new booking with your mandatory fields: reg, make/model, insurer (from a predefined list to keep your reporting clean), job reference, services required. Drops straight into BigChange as an unscheduled job for you to allocate.</p></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="reveal">
+    <div class="section-tag">The End-to-End Flow</div>
+    <h2>Booking to invoice — no gaps</h2>
+    <p class="subtitle">The three disconnected transactions you described become one connected flow.</p>
+  </div>
+
+  <div style="display:grid;gap:0;max-width:760px;" class="reveal">
+
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:0 24px;align-items:start;">
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;">1</div>
+        <div style="width:2px;background:linear-gradient(180deg,var(--bc-cyan),var(--bc-gray-200));flex:1;min-height:40px;"></div>
+      </div>
+      <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:24px 28px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:8px;">Site Requests Work</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:8px;">Booking portal — replaces Monday.com</h3>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Widnes, Ellesmere Port, Liverpool or Blackpool logs into their branded portal, fills in the mandatory fields (reg, insurer, job reference, services needed from a predefined list) and submits. Job drops into BigChange instantly as a booking request — no Monday board, no email, no manual notification.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:0 24px;align-items:start;">
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;">2</div>
+        <div style="width:2px;background:linear-gradient(180deg,var(--bc-cyan),var(--bc-gray-200));flex:1;min-height:40px;"></div>
+      </div>
+      <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:24px 28px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:8px;">Back Office Allocates</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:8px;">Schedule — or let Stuart manage his own diary</h3>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Booking sits in the unscheduled queue. You allocate to Stuart, or Stuart schedules it himself from his tablet — whichever way you want to run it. Job appears on his device with all the site's request detail already attached. No separate call or message to brief him.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:0 24px;align-items:start;">
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;">3</div>
+        <div style="width:2px;background:linear-gradient(180deg,var(--bc-cyan),var(--bc-gray-200));flex:1;min-height:40px;"></div>
+      </div>
+      <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:24px 28px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:8px;">Stuart On Site</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:8px;">Menu pricing — insurer rates built in</h3>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Stuart opens the job, sees the insurer, and the relevant rate card pulls through — Direct Line rates, Aviva rates, whatever you configure. He ticks what he's done, adds any complexity uplift if needed, takes photos for wiring repairs, and submits. If it's more complex than expected he adds a note — you review before anything goes out.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:0 24px;align-items:start;">
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;">4</div>
+        <div style="width:2px;background:linear-gradient(180deg,var(--bc-cyan),var(--bc-gray-200));flex:1;min-height:40px;"></div>
+      </div>
+      <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:24px 28px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:8px;">Central Check</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:8px;">Review before it goes out</h3>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">You review the completed job in BigChange — financials, photos, calibration certificate attached, any required insurer documentation. Once it's right, you raise the invoice and send it. The same pack the site needs, all in one place, ready to go. No gap, no missing attachments.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:48px 1fr;gap:0 24px;align-items:start;">
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--bc-green),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;">✓</div>
+      </div>
+      <div style="background:linear-gradient(135deg,rgba(0,200,83,.05),rgba(0,194,203,.05));border-radius:var(--bc-radius);padding:24px 28px;border:1px solid rgba(0,200,83,.2);box-shadow:var(--bc-shadow);margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-green);margin-bottom:8px;">Invoice Sent</div>
+        <h3 style="font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:8px;">Sage 50 syncs automatically</h3>
+        <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Invoice goes out to the site. Sage 50 picks it up automatically via the platinum partnership integration — nominal codes, department codes, contact. When the finance team marks it as paid in Sage, it feeds straight back into BigChange. No double-keying. No reconciliation headache.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section" id="impact">
+  <div class="reveal">
+    <div class="section-tag">Transformation Impact</div>
+    <h2>What changes for HB Accident Repair Network from day one</h2>
+  </div>
+  <div class="impact-banner reveal">
+    <div class="impact-grid">
+      <div class="impact-item"><div class="big-num">Zero</div><h4>Manual bridging</h4><p>Phil no longer reconstructs the transaction at the end. Stuart builds it on site. Phil checks it before it goes out. That's the whole process.</p></div>
+      <div class="impact-item"><div class="big-num">Auto</div><h4>Rate card by insurer</h4><p>Right rates applied every time — Direct Line, Aviva, whoever. No risk of billing on the wrong rate. Central check catches anything that needs adjusting.</p></div>
+      <div class="impact-item"><div class="big-num">Site</div><h4>Level reporting</h4><p>Widnes, Ellesmere Port, Liverpool, Blackpool — all reportable individually. Revenue opportunity visible by branch for the first time.</p></div>
+      <div class="impact-item"><div class="big-num">Live</div><h4>Sage 50 sync</h4><p>No double-keying between BigChange and Sage. Invoice sent, Sage updates. Paid in Sage, BigChange updates. One source of truth across both.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING CALCULATOR -->
+<section class="section" id="pricing">
+  <div class="reveal">
+    <div class="section-tag">Indicative Pricing</div>
+    <h2>Work out your monthly cost</h2>
+    <p class="subtitle">Phil — as discussed, here's a pricing calculator so you can adjust based on the number of users. Back office and field users are the same price. Once you've had a chat internally and got a steer on Darren's mobile division, let me know and I'll get a formal group quote together.</p>
+  </div>
+
+  <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);overflow:hidden;max-width:640px;" class="reveal">
+
+    <!-- Field users -->
+    <div style="padding:28px 32px;border-bottom:1px solid var(--bc-gray-100);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--bc-dark);">Field technicians</div>
+          <div style="font-size:12px;color:var(--bc-gray-400);margin-top:2px;">Mobile app — job sheets, menu pricing, photos</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button onclick="adjust('field',-1)" style="width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bc-gray-200);background:var(--bc-white);font-size:18px;cursor:pointer;color:var(--bc-gray-600);display:flex;align-items:center;justify-content:center;">−</button>
+          <span id="field-count" style="font-size:20px;font-weight:800;color:var(--bc-dark);min-width:28px;text-align:center;">2</span>
+          <button onclick="adjust('field',1)" style="width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bc-blue);background:var(--bc-blue);font-size:18px;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;">+</button>
+        </div>
+      </div>
+      <input type="range" min="1" max="20" value="2" id="field-slider" oninput="syncSlider('field',this.value)" style="width:100%;accent-color:var(--bc-blue);height:4px;">
+    </div>
+
+    <!-- Back office users -->
+    <div style="padding:28px 32px;border-bottom:1px solid var(--bc-gray-100);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div>
+          <div style="font-size:14px;font-weight:600;color:var(--bc-dark);">Back office users</div>
+          <div style="font-size:12px;color:var(--bc-gray-400);margin-top:2px;">CRM, scheduling, invoicing, reports, booking portal</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button onclick="adjust('office',-1)" style="width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bc-gray-200);background:var(--bc-white);font-size:18px;cursor:pointer;color:var(--bc-gray-600);display:flex;align-items:center;justify-content:center;">−</button>
+          <span id="office-count" style="font-size:20px;font-weight:800;color:var(--bc-dark);min-width:28px;text-align:center;">3</span>
+          <button onclick="adjust('office',1)" style="width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bc-blue);background:var(--bc-blue);font-size:18px;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;">+</button>
+        </div>
+      </div>
+      <input type="range" min="1" max="20" value="3" id="office-slider" oninput="syncSlider('office',this.value)" style="width:100%;accent-color:var(--bc-blue);height:4px;">
+    </div>
+
+    <!-- Support row -->
+    <div style="padding:16px 32px;border-bottom:1px solid var(--bc-gray-100);display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--bc-dark);">Smart Start — implementation, account manager &amp; 24/7 UK support</div>
+        <div style="font-size:12px;color:var(--bc-gray-400);margin-top:2px;">Dedicated onboarding manager + Leeds-based 24/7 support</div>
+      </div>
+      <div style="font-size:15px;font-weight:700;color:var(--bc-blue);">£35/month</div>
+    </div>
+
+    <!-- Free items -->
+    <div style="padding:14px 32px;background:rgba(0,200,83,.03);border-bottom:1px solid rgba(0,200,83,.1);display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:13px;color:var(--bc-gray-600);">Sage 50 integration — platinum partnership, both ways</div>
+      <span style="background:rgba(0,200,83,.1);color:var(--bc-green);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;">FREE</span>
+    </div>
+    <div style="padding:14px 32px;background:rgba(0,200,83,.03);border-bottom:1px solid rgba(0,200,83,.1);display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:13px;color:var(--bc-gray-600);">Booking portal — branded, site-specific logins</div>
+      <span style="background:rgba(0,200,83,.1);color:var(--bc-green);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;">FREE</span>
+    </div>
+    <div style="padding:14px 32px;background:rgba(0,200,83,.03);border-bottom:1px solid rgba(0,200,83,.1);display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:13px;color:var(--bc-gray-600);">Unlimited custom worksheets &amp; predefined invoice items</div>
+      <span style="background:rgba(0,200,83,.1);color:var(--bc-green);font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;">FREE</span>
+    </div>
+
+    <!-- Total -->
+    <div style="padding:24px 32px;background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:4px;">Monthly estimate (exc. VAT)</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.5);" id="user-summary">5 users × £59 + £35 Smart Start</div>
+      </div>
+      <div>
+        <span style="font-family:'DM Serif Display',serif;font-size:44px;color:#fff;line-height:1;" id="total-price">£550</span>
+        <span style="font-size:14px;color:rgba(255,255,255,.4);">/month</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;max-width:640px;background:rgba(0,102,255,.04);border-left:4px solid var(--bc-blue);border-radius:8px;padding:16px 20px;" class="reveal">
+    <div style="font-size:13px;color:var(--bc-gray-800);line-height:1.6;">This is a promotional rate based on sign off this month.</div>
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section class="section" id="contact">
+  <div class="reveal">
+    <div class="section-tag">Next Steps</div>
+    <h2>From here</h2>
+    <p class="subtitle">You've seen the full flow across both calls. Take this internally, have the conversation, and let's catch up from there.</p>
+  </div>
+
+  <div style="margin-bottom:40px;" class="reveal">
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:40px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);position:relative;overflow:hidden;max-width:720px;">
+      <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--bc-blue),var(--bc-cyan));border-radius:4px 0 0 4px;"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">→</div><span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);">Next Step</span></div>
+      <h3 style="font-size:20px;font-weight:700;color:var(--bc-dark);margin-bottom:12px;">Catch up following internal discussions</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Have a play with the pricing calculator and take this to the internal conversation. Once you've had that chat, let's catch up — hear your thoughts, answer anything that's come up, and hopefully get sign off to get things moving.</p>
+    </div>
+  </div>
+
+  <div class="contact-section reveal">
+    <div class="contact-avatar">MF</div>
+    <div class="contact-info">
+      <h3>Matthew Fryer</h3>
+      <div class="contact-role">Account Executive — BigChange</div>
+      <div class="contact-details">
+        <span>📧 <a href="mailto:matthew.fryer@bigchange.com">matthew.fryer@bigchange.com</a></span>
+        <span>📞 <a href="tel:+447951081056">07951 081 056</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer"><img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange" style="height:24px;opacity:.4;margin-bottom:12px;"/><br>This proposal was prepared exclusively for HB Accident Repair Network Ltd. Confidential.</div>
+
+<script>
+function calcTotal(){
+  var f=parseInt(document.getElementById('field-count').textContent);
+  var o=parseInt(document.getElementById('office-count').textContent);
+  var users=f+o;
+  var total=Math.round(users*59)+35;
+  document.getElementById('total-price').textContent='£'+total.toLocaleString('en-GB');
+  document.getElementById('user-summary').textContent=users+' user'+(users!==1?'s':'')+' × £59 + £35 Smart Start';
+}
+function adjust(type,delta){
+  var el=document.getElementById(type+'-count');
+  var slider=document.getElementById(type+'-slider');
+  var val=Math.min(20,Math.max(1,parseInt(el.textContent)+delta));
+  el.textContent=val;slider.value=val;calcTotal();
+}
+function syncSlider(type,val){
+  document.getElementById(type+'-count').textContent=val;calcTotal();
+}
+calcTotal();
+const observer=new IntersectionObserver(e=>{e.forEach((e,i)=>{e.isIntersecting&&(setTimeout(()=>e.target.classList.add('visible'),i*80),observer.unobserve(e.target))})},{threshold:.15});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20)});
+</script>
+</body>
+</html>
